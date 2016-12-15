@@ -1,7 +1,3 @@
-## 比較ライブラリ
-- go-redis: https://github.com/go-redis/redis
-- redigo: https://github.com/garyburd/redigo
-- radix: https://github.com/mediocregopher/radix.v2
 
 ## 結果
 
