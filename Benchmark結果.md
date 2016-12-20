@@ -1,7 +1,7 @@
 
-## 結果
-
 Score: 秒間の実行回数
+
+## 1 worker
 
 ### SET
 
@@ -33,3 +33,28 @@ radix	25324	22407	26902	24288	23540	10252	1953
 終始、go-redisのScoreが若干低く、
 
 10K ~ 1Mにかけては、go-redisが他の半分以下まで低くなっている
+
+## 4 worker
+
+### SET
+![image](https://cloud.githubusercontent.com/assets/18321787/21337125/df020332-c6ad-11e6-9246-7828d49e3446.png)
+```
+Byte	1B      1K      10K     100K    1M
+goredis	44166	40245	30974	5928	882
+redigo	47779	43089	23103	4236	518
+radix	46525	43371	32088	7023	831
+```
+
+### GET
+![image](https://cloud.githubusercontent.com/assets/18321787/21337132/e8e3f59a-c6ad-11e6-8ed8-cced7ae83130.png)
+```
+Byte	1B      10B     100B    1K      10K     100K    1M
+goredis	50416	41467	36992	37527	24006	5001	792
+redigo	54066	47587	38615	41009	30564	10462	1537
+radix	54488	48568	38863	39815	32135	11599	1562
+```
+
+#### まとめ
+並列数を上げた場合、ライブラリ間のScoreの違いがそのまま高くなった感じ
+
+得意不得意は変わらない
