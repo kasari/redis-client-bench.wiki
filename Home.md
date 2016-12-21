@@ -21,4 +21,4 @@ Github Starが最も多く、
 
 Redis公式におすすめされている、
 
-**Redigoを使いましょう**
+**Redigoを使おう**
