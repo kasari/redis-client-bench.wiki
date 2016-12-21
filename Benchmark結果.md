@@ -1,7 +1,7 @@
 
 Score: 秒間の実行回数
 
-## 1 worker
+# 1 worker
 
 ### SET
 
@@ -34,7 +34,7 @@ radix	25324	22407	26902	24288	23540	10252	1953
 
 10K ~ 1Mにかけては、go-redisが他の半分以下まで低くなっている
 
-## 4 worker
+# 4 worker
 
 ### SET
 ![image](https://cloud.githubusercontent.com/assets/18321787/21337125/df020332-c6ad-11e6-9246-7828d49e3446.png)
@@ -58,3 +58,17 @@ radix	54488	48568	38863	39815	32135	11599	1562
 並列数を上げた場合、ライブラリ間のScoreの違いがそのまま高くなった感じ
 
 得意不得意は変わらない
+
+# Redis Cluster
+```
+Byte	10B     1K      10K     100K
+goredis	45628	40582	20918	3064
+redigo	48304	43964	19902	2848
+radix	37434	34601	18794	3415
+```
+![image](https://cloud.githubusercontent.com/assets/18321787/21380084/f4d309c0-c795-11e6-85f7-6c78dbb8adf0.png)
+
+radixのScoreが低くて、goredisとredigoは大差ない感じ
+
+ちなみにradixのv3ではclusterの実装も大きく変わっていたため、ここは改善されるかも？
+
